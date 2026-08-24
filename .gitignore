@@ -22,3 +22,6 @@ frontend/.vite/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local reference files (not part of the project)
+docker-deploy-reference/

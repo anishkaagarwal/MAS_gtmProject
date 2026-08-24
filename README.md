@@ -256,8 +256,3 @@ https://drive.google.com/file/d/194OAq2YXT1IJYaabAHW-iST3whUy-cNn/view?usp=drive
 - **PDF**: ReportLab
 - **Streaming**: Server-Sent Events (SSE)
 
----
-
-## License
-
-MIT

@@ -1,5 +1,7 @@
 # Outmate.ai — Multi-Agent GTM Intelligence System
 
+[![CI](https://github.com/anishkaagarwal/MAS_gtmProject/actions/workflows/ci.yml/badge.svg)](https://github.com/anishkaagarwal/MAS_gtmProject/actions/workflows/ci.yml)
+
 A production-grade AI system that converts natural language GTM (Go-To-Market) queries into actionable outbound intelligence. Powered by 5 autonomous AI agents orchestrated through a pipeline with retry logic, ICP scoring, and real-time streaming.
 <img width="1919" height="679" alt="image" src="https://github.com/user-attachments/assets/e4302366-c940-440b-ab66-84f04c17ffe3" />
 

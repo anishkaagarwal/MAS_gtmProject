@@ -49,7 +49,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 class PipelineEvent(BaseModel):
-    event_type: str  # "stage_start", "stage_complete", "stage_failed", "retry", "complete"
+    event_type: str  # "stage_start", "stage_complete", "stage_failed", "retry", "pipeline_complete"
     agent: str
     attempt: int = 1
     data: dict[str, Any] = {}

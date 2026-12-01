@@ -37,7 +37,8 @@ deployed on vercel for frontend and railway for backend. Try it yourself: https:
 ### 1. Clone & Setup
 
 ```bash
-cd outmate-ai
+git clone https://github.com/anishkaagarwal/MAS_gtmProject.git
+cd MAS_gtmProject
 
 # Install Python dependencies
 pip install -e ".[dev]"

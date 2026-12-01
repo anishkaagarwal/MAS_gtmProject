@@ -16,7 +16,7 @@ from src.orchestrator.pipeline import PipelineEvent
 class TestPipelineIntegration:
 
     def _run(self, coro):
-        return asyncio.get_event_loop().run_until_complete(coro)
+        return asyncio.run(coro)
 
     def _build(self):
         s = Settings()
@@ -81,7 +81,7 @@ class TestPipelineIntegration:
             event_types = [e.event_type for e in events]
             assert "stage_start" in event_types
             assert "stage_complete" in event_types
-            assert "complete" in event_types
+            assert "pipeline_complete" in event_types
             # Should have events for multiple agents
             agents = set(e.agent for e in events)
             assert len(agents) >= 3, f"Expected events from 3+ agents, got {agents}"

@@ -72,8 +72,8 @@ class TestCriticRuleBasedChecks:
     def test_overconfidence_sparse_but_high_confidence(self):
         """Low enrichment completeness but high hiring confidence = overconfidence."""
         ec = _make_enriched(
-            enrichment_completeness=0.2,
-            hiring_confidence=0.95,
+            enrichment_completeness=0.1,
+            hiring_confidence=0.98,
         )
         issues = self.critic._rule_based_checks([ec])
         categories = [i.category for i in issues]

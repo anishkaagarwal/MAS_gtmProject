@@ -89,6 +89,25 @@ def test_generate_pdf_empty_result_does_not_crash():
     assert pdf.startswith(b"%PDF-")
 
 
+def test_email_body_newlines_become_line_breaks(monkeypatch):
+    import src.tools.pdf_report as pdf_report
+
+    texts = []
+    real_paragraph = pdf_report.Paragraph
+
+    def recording_paragraph(text, *args, **kwargs):
+        texts.append(text)
+        return real_paragraph(text, *args, **kwargs)
+
+    monkeypatch.setattr(pdf_report, "Paragraph", recording_paragraph)
+    result = _sample_result()
+    result["gtm_strategy"]["strategies"][0]["email_snippets"][0]["body"] = "Hi <team>,\nShort note."
+    generate_pdf(result)
+
+    assert "Hi &lt;team&gt;,<br/>Short note." in texts
+    assert not any("&lt;br/&gt;" in t for t in texts)
+
+
 def test_esc_escapes_xml_special_chars():
     assert _esc("a & b <c> \"d\" 'e'") == "a &amp; b &lt;c&gt; &quot;d&quot; &#39;e&#39;"
     assert _esc("") == ""

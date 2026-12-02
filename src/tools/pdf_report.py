@@ -266,8 +266,9 @@ def generate_pdf(result: dict[str, Any]) -> bytes:
                     f"Subject: {_esc(email.get('subject', ''))}",
                     body_style,
                 ))
-                body_text = email.get("body", "").replace("\n", "<br/>")
-                company_block.append(Paragraph(_esc(body_text), email_style))
+                # Escape first, then add line breaks, so the <br/> tags survive.
+                body_text = _esc(email.get("body", "")).replace("\n", "<br/>")
+                company_block.append(Paragraph(body_text, email_style))
 
             if positioning:
                 company_block.append(Paragraph(

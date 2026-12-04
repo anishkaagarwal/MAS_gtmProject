@@ -12,16 +12,16 @@ Type a query like:
 > "Find high-growth AI SaaS companies in India and generate personalized outbound hooks for their VP Sales"
 
 The system will:
-1. **Plan** — AI interprets your query into structured search filters
-2. **Retrieve** — Finds real companies matching your criteria (using AI knowledge)
-3. **Enrich** — Gathers hiring signals, growth data, tech stack, and competitor intel
-4. **Validate** — Critic agent checks data quality, detects hallucinations
-5. **Score** — ICP scoring ranks companies by fit, intent, and growth
-6. **Strategize** — Generates personalized outreach hooks and email drafts per company
+1. **Plan** : AI interprets your query into structured search filters
+2. **Retrieve** : Finds real companies matching your criteria (using AI knowledge)
+3. **Enrich** : Gathers hiring signals, growth data, tech stack, and competitor intel
+4. **Validate** : Critic agent checks data quality, detects hallucinations
+5. **Score** : ICP scoring ranks companies by fit, intent, and growth
+6. **Strategize** : Generates personalized outreach hooks and email drafts per company
 
 Results display in a real-time UI with a downloadable PDF report.
 
-**This is not a simple LLM pipeline — it is a reasoning-driven, failure-aware, self-correcting system.
+**This is not a simple LLM pipeline, it is a reasoning-driven, failure-aware, self-correcting system.
 
 deployed on vercel for frontend and railway for backend. Try it yourself: https://mas-gtm-projecth.vercel.app/
 ---

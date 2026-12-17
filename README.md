@@ -169,7 +169,8 @@ outmate-ai/
 │   ├── test_icp_scorer.py            # ICP scoring tests
 │   ├── test_critic_rules.py          # Critic rule-based checks
 │   ├── test_memory.py                # Session memory tests
-│   └── test_api.py                   # API endpoint tests
+│   ├── test_api.py                   # API endpoint tests
+│   └── test_pdf.py                   # PDF report smoke tests
 ├── .env.example                # Environment template
 └── pyproject.toml              # Python project config
 ```

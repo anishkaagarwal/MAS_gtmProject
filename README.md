@@ -21,9 +21,10 @@ The system will:
 
 Results display in a real-time UI with a downloadable PDF report.
 
-**This is not a simple LLM pipeline, it is a reasoning-driven, failure-aware, self-correcting system.
+**This is not a simple LLM pipeline, it is a reasoning-driven, failure-aware, self-correcting system.**
 
 deployed on vercel for frontend and railway for backend. Try it yourself: https://mas-gtm-projecth.vercel.app/
+
 ---
 
 ## Quick Start
@@ -59,7 +60,7 @@ cp .env.example .env
 # Get one free at: https://aistudio.google.com/apikey
 ```
 
-Open `.env` and replace `your-google-ai-studio-api-key-here` with your actual key.
+Open `.env` and set `OUTMATE_LLM_API_KEY`, replacing `your-google-ai-studio-api-key-here` with your actual key. See [Environment Variables](#environment-variables) for the other settings.
 
 ### 3. Run
 
@@ -93,6 +94,29 @@ OUTMATE_LLM_PROVIDER=mock python main.py
 ```
 
 This uses a built-in mock LLM that returns realistic but fake results. Good for testing the full pipeline, UI, and PDF export without any API costs.
+
+---
+
+## Environment Variables
+
+All settings are read from the environment or from `.env`, with the `OUTMATE_` prefix. Defaults live in `config/settings.py`.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `OUTMATE_LLM_PROVIDER` | `google` | `google`, `anthropic`, `openai`, `groq`, or `mock` |
+| `OUTMATE_LLM_MODEL` | `gemini-2.5-flash-lite` | Model name for the chosen provider |
+| `OUTMATE_LLM_API_KEY` | (empty) | API key for the chosen provider. Required for every provider except `mock` |
+
+Optional:
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `OUTMATE_LLM_MAX_TOKENS` | `8192` | Maximum output tokens per LLM call |
+| `OUTMATE_LLM_TEMPERATURE` | `0.3` | Sampling temperature, kept low for structured output |
+| `OUTMATE_API_PORT` | `8000` | Backend port. A `PORT` variable, as set by Railway, takes priority |
+| `OUTMATE_CORS_ORIGINS` | `*` | Allowed CORS origins. Not applied yet: the server currently allows all origins |
+| `OUTMATE_LOG_LEVEL` | `INFO` | Log level for the app and uvicorn |
+| `OUTMATE_MAX_WALL_CLOCK_SECONDS` | `300` | Time budget for one pipeline run, in seconds |
 
 ---
 

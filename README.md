@@ -212,7 +212,7 @@ pip install -e ".[dev]"
 pytest tests/ -v
 ```
 
-44 tests pass covering: pipeline integration, ICP scoring, critic rules, memory, and API endpoints.
+52 tests pass covering: pipeline integration, ICP scoring, critic rules, memory, API endpoints, and PDF reports.
 
 ---
 

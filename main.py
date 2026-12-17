@@ -394,7 +394,10 @@ def main() -> None:
         )
         sys.exit(1)
 
-    app = create_app(orchestrator_factory=lambda: orchestrator)
+    app = create_app(
+        orchestrator_factory=lambda: orchestrator,
+        cors_origins=settings.cors_origins,
+    )
 
     logging.info(
         "Starting Multi-Agent GTM Intelligence System on %s:%d (LLM: %s)",

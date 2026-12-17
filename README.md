@@ -114,7 +114,7 @@ Optional:
 | `OUTMATE_LLM_MAX_TOKENS` | `8192` | Maximum output tokens per LLM call |
 | `OUTMATE_LLM_TEMPERATURE` | `0.3` | Sampling temperature, kept low for structured output |
 | `OUTMATE_API_PORT` | `8000` | Backend port. A `PORT` variable, as set by Railway, takes priority |
-| `OUTMATE_CORS_ORIGINS` | `*` | Allowed CORS origins. Not applied yet: the server currently allows all origins |
+| `OUTMATE_CORS_ORIGINS` | `*` | Allowed CORS origins, comma-separated (for example `https://app.example.com,http://localhost:5173`). `*` allows all |
 | `OUTMATE_LOG_LEVEL` | `INFO` | Log level for the app and uvicorn |
 | `OUTMATE_MAX_WALL_CLOCK_SECONDS` | `300` | Time budget for one pipeline run, in seconds |
 

@@ -100,10 +100,34 @@ class JobStore:
 jobs = JobStore()
 
 
-def create_app(orchestrator_factory: Any = None) -> FastAPI:
+def parse_cors_origins(value: str | list[str] | None) -> list[str]:
+    """
+    Turn the OUTMATE_CORS_ORIGINS setting into a list for CORSMiddleware.
+
+    Accepts a comma-separated string ("https://a.com, https://b.com") or a
+    list. Trailing slashes are dropped, because browsers send the Origin
+    header without one. An empty or missing value allows all origins.
+    """
+    if value is None:
+        return ["*"]
+    parts = value.split(",") if isinstance(value, str) else value
+    origins = [p.strip().rstrip("/") for p in parts]
+    origins = [o for o in origins if o]
+    if not origins or "*" in origins:
+        return ["*"]
+    return origins
+
+
+def create_app(
+    orchestrator_factory: Any = None,
+    cors_origins: str | list[str] | None = "*",
+) -> FastAPI:
     """
     Factory pattern — allows injecting different orchestrator configs for
     testing vs. production.
+
+    cors_origins: allowed CORS origins, comma-separated or a list.
+    The default "*" allows every origin.
     """
 
     @asynccontextmanager
@@ -121,7 +145,7 @@ def create_app(orchestrator_factory: Any = None) -> FastAPI:
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],  # tighten in production
+        allow_origins=parse_cors_origins(cors_origins),
         allow_methods=["*"],
         allow_headers=["*"],
     )

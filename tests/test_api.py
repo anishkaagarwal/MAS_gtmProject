@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from config.settings import Settings
 from main import build_orchestrator
-from src.api.server import create_app
+from src.api.server import create_app, parse_cors_origins
 
 # Use httpx for async testing if available, fall back to starlette TestClient
 try:
@@ -28,14 +28,14 @@ except ImportError:
     HAS_STARLETTE = False
 
 
-def _make_app():
+def _make_app(**kwargs):
     settings = Settings()
     settings.llm_provider = "mock"
 
     def factory():
         return build_orchestrator(settings)
 
-    return create_app(orchestrator_factory=factory)
+    return create_app(orchestrator_factory=factory, **kwargs)
 
 
 class TestAPIEndpoints:
@@ -127,3 +127,65 @@ class TestAPIEndpoints:
         assert data["result"] is not None
         assert len(data["result"]["results"]) > 0
         assert data["result"]["confidence"] > 0
+
+
+class TestCorsOrigins:
+
+    def test_parse_cors_origins(self):
+        assert parse_cors_origins("*") == ["*"]
+        assert parse_cors_origins("") == ["*"]
+        assert parse_cors_origins(None) == ["*"]
+        assert parse_cors_origins(" , ") == ["*"]
+        assert parse_cors_origins("https://a.com") == ["https://a.com"]
+        assert parse_cors_origins("https://a.com/, http://localhost:5173") == [
+            "https://a.com",
+            "http://localhost:5173",
+        ]
+        assert parse_cors_origins(["https://a.com", " https://b.com "]) == [
+            "https://a.com",
+            "https://b.com",
+        ]
+        # A wildcard anywhere in the list means allow all
+        assert parse_cors_origins("https://a.com,*") == ["*"]
+
+    def test_default_allows_any_origin(self):
+        if not HAS_STARLETTE:
+            return
+        client = TestClient(_make_app())
+        resp = client.get("/health", headers={"Origin": "https://anything.example"})
+        assert resp.headers["access-control-allow-origin"] == "*"
+
+    def test_restricted_origins(self):
+        if not HAS_STARLETTE:
+            return
+        client = TestClient(
+            _make_app(cors_origins="https://app.example.com, http://localhost:5173")
+        )
+
+        allowed = client.get("/health", headers={"Origin": "http://localhost:5173"})
+        assert allowed.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+        blocked = client.get("/health", headers={"Origin": "https://evil.example"})
+        assert blocked.status_code == 200
+        assert "access-control-allow-origin" not in blocked.headers
+
+    def test_restricted_origins_preflight(self):
+        if not HAS_STARLETTE:
+            return
+        client = TestClient(_make_app(cors_origins="https://app.example.com"))
+        preflight = {
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        }
+
+        ok = client.options(
+            "/api/v1/query", headers={"Origin": "https://app.example.com", **preflight}
+        )
+        assert ok.status_code == 200
+        assert ok.headers["access-control-allow-origin"] == "https://app.example.com"
+
+        denied = client.options(
+            "/api/v1/query", headers={"Origin": "https://evil.example", **preflight}
+        )
+        assert denied.status_code == 400
+        assert "access-control-allow-origin" not in denied.headers
